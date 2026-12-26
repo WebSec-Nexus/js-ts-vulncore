@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Detect Node.js & Run Check Suite
+        if: hashFiles('package.json') != ''
+        shell: bash
+        run: |
+          npm ci || npm install
+          if [ -f "scripts/check.mjs" ]; then
+            node scripts/check.mjs
+          elif [ -f "package.json" ]; then
+            npm test --if-present
+          fi
