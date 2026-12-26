@@ -1,0 +1,16 @@
+[package]
+name = "pratt_wasm"
+version = "2.1.0"
+edition = "2021"
+description = "WebAssembly Pratt Parser & Fast Token Classifier for js-ts-vulncore"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

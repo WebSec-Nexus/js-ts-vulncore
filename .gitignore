@@ -1,0 +1,51 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Test coverage & reports
+coverage/
+*.lcov
+.nyc_output/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+env.json
+.env.json
+tokens.json
+accounts.json
+*.dpapi
+*.svault
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Build & cache
+dist/
+build/
+target/
+.cache/
+.tmp/
+.temp/
+
+# Autonomous internal memory & directives
+dev_logs/
+prompts/
+AI_INSTRUCTIONS.md
+AUTONOMOUS_SPEC.md
+TASK_BACKLOG.md
+WORK_LOG.md
+ARCHITECTURE_MAP.md
+docs/VIBE_CODING_MODULAR_GUIDE.md
+autonomous_env.json
+sidecar.json

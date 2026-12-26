@@ -1,0 +1,19 @@
+{
+  "id": "CUSTOM-002",
+  "name": "Disallow Dynamic Eval",
+  "severity": "CRITICAL",
+  "cvssScore": 9.8,
+  "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "cweId": "CWE-95",
+  "owasp2026": "A05:2026",
+  "description": "Detects direct eval() invocation which allows arbitrary code execution.",
+  "message": "Eval Injection: Direct call to eval() detected.",
+  "match": {
+    "type": "CallExpression",
+    "callee": "eval"
+  },
+  "remediation": {
+    "pattern": "eval($1)",
+    "replacement": "JSON.parse($1)"
+  }
+}

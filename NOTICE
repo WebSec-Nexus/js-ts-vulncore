@@ -1,0 +1,10 @@
+js-ts-vulncore
+Copyright (c) 2026 WebSec-Nexus / Martin K. Holst
+
+This product includes software developed as part of js-ts-vulncore:
+- Pure ECMAScript Pratt Precedence AST Parser
+- Property-Level JavaScript/TypeScript Taint Engine
+- Multi-format Lockfile Software Composition Analysis (SCA) Auditor
+- OASIS SARIF v2.1.0 and FIRST CVSS v3.1 mathematical scoring engine
+
+All components are licensed under the MIT License.
